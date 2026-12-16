@@ -15,8 +15,8 @@ Use it for startup discovery, competitor watch, lead generation, investment sour
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [There's An AI For That Search API](#theres-an-ai-for-that-search-api) | `/v2/taaft/search` | 1 | Search There's An AI For That for AI tools on a task. |
-| [There's An AI For That Tool API](#theres-an-ai-for-that-tool-api) | `/v2/taaft/tool` | 1 | Read one AI tool from There's An AI For That. |
+| [There's An AI For That Search API](#theres-an-ai-for-that-search-api) | `/v2/taaft/search` | 100 | Search There's An AI For That for AI tools on a task. |
+| [There's An AI For That Tool API](#theres-an-ai-for-that-tool-api) | `/v2/taaft/tool` | 100 | Read one AI tool from There's An AI For That. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Search There's An AI For That for AI tools on a task.
 
-`GET | POST https://api.piloterr.com/v2/taaft/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/taaft/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -203,7 +203,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Read one AI tool from There's An AI For That.
 
-`GET | POST https://api.piloterr.com/v2/taaft/tool` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/taaft/tool` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -407,7 +407,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/taaft/search` **1**, `/v2/taaft/tool` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/taaft/search` **100**, `/v2/taaft/tool` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the There's An AI For That API return?
 
