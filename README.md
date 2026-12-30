@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="There's An AI For That Scraper API by Piloterr – scrape There's An AI For That data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=taaft-scraper"><img src="images/banner.png" alt="There's An AI For That Scraper API by Piloterr – scrape There's An AI For That data as JSON" width="100%"></a>
 </p>
 
 # There's An AI For That Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=taaft-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr There's An AI For That Scraper API** lets you extract public data from There's An AI For That as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **There's An AI For That Search API** — Search There's An AI For That for AI tools on a task.
-- **There's An AI For That Tool API** — Read one AI tool from There's An AI For That.
+- **There's An AI For That Search API** — List AI tools on There's An AI For That for a task: names, websites, taglines, prices, ratings, views and saves, page by page.
+- **There's An AI For That Tool API** — Get one AI tool from the There's An AI For That directory: pricing, rating, features and website, from its name or URL, to compare tools.
 
 Use it for startup discovery, competitor watch, lead generation, investment sourcing or market research on new products and tools.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [There's An AI For That Search API](#theres-an-ai-for-that-search-api) | `/v2/taaft/search` | 100 | Search There's An AI For That for AI tools on a task. |
-| [There's An AI For That Tool API](#theres-an-ai-for-that-tool-api) | `/v2/taaft/tool` | 100 | Read one AI tool from There's An AI For That. |
+| [There's An AI For That Search API](#theres-an-ai-for-that-search-api) | `/v2/taaft/search` | 100 | List AI tools on There's An AI For That for a task |
+| [There's An AI For That Tool API](#theres-an-ai-for-that-tool-api) | `/v2/taaft/tool` | 100 | Get one AI tool from the There's An AI For That directory |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for startup discovery, competitor watch, lead generation, investment sour
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=taaft-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## There's An AI For That Search API
 
-Search There's An AI For That for AI tools on a task.
+List AI tools on There's An AI For That for a task: names, websites, taglines, prices, ratings, views and saves, page by page.
 
 `GET | POST https://api.piloterr.com/v2/taaft/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Search There's An AI For That for AI tools on a task.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword or task URL. |
+| `query` | string | ✅ | Task keyword or task URL. A phrase such as email writer is read as the task email-writer. |
 
 ### Python example
 
@@ -150,7 +150,7 @@ Example response from the API reference, abridged — real values depend on the 
       "task": "Writing",
       "price": 21,
       "saves": 5,
-      "views": 295,
+      "views": 307,
       "rating": 0,
       "country": "United Kingdom",
       "tagline": "Write smarter with AI-powered LaTeX editing.",
@@ -159,6 +159,24 @@ Example response from the API reference, abridged — real values depend on the 
       "released": "2mo ago",
       "task_url": "https://theresanaiforthat.com/task/writing/",
       "price_display": "Free + from $21/mo"
+    },
+    {
+      "url": "https://theresanaiforthat.com/ai/markdown-writer/",
+      "icon": "https://media.theresanaiforthat.com/icons/markdown-writer.png?height=207",
+      "name": "Markdown Writer",
+      "slug": "markdown-writer",
+      "task": "Writing",
+      "price": 8,
+      "saves": 7,
+      "views": 462,
+      "rating": 5,
+      "country": "United States",
+      "tagline": "Markdown, written and rendered side by side.",
+      "tool_id": "380757",
+      "website": "https://markdownwriter.com/",
+      "released": "3mo ago",
+      "task_url": "https://theresanaiforthat.com/task/writing/",
+      "price_display": "From $8/mo"
     }
   ],
   "pagination": {
@@ -166,7 +184,7 @@ Example response from the API reference, abridged — real values depend on the 
     "page": 1,
     "per_page": 24,
     "total_pages": 6,
-    "total_results": 154
+    "total_results": 153
   }
 }
 ```
@@ -175,7 +193,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Tools of the page: name, slug, tool_id, url, website, tagline, icon, task, task_url, country, released, price_display, price, views, saves and rating. A value t |
 | `results[].url` | string |  |
 | `results[].icon` | string |  |
 | `results[].name` | string |  |
@@ -192,7 +210,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].released` | string |  |
 | `results[].task_url` | string |  |
 | `results[].price_display` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next, the URL of the following page. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -201,7 +219,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## There's An AI For That Tool API
 
-Read one AI tool from There's An AI For That.
+Get one AI tool from the There's An AI For That directory: pricing, rating, features and website, from its name or URL, to compare tools.
 
 `GET | POST https://api.piloterr.com/v2/taaft/tool` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -209,7 +227,7 @@ Read one AI tool from There's An AI For That.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Tool slug or tool URL. |
+| `query` | string | ✅ | Tool slug, tool name or tool page URL (the /ai/ address on theresanaiforthat.com). |
 
 ### Python example
 
@@ -339,31 +357,31 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `icon` | string |  |
-| `name` | string |  |
-| `slug` | string |  |
-| `price` | integer |  |
-| `saves` | integer |  |
-| `tasks[]` | object[] |  |
+| `url` | string | URL of the tool page on There's An AI For That. |
+| `icon` | string | URL of the tool icon. |
+| `name` | string | Name of the AI tool. |
+| `slug` | string | Identifier of the tool in its page URL. |
+| `price` | integer | Amount read from the paid price label. |
+| `saves` | integer | Number of users who saved the tool. |
+| `tasks[]` | object[] | Tasks the tool is listed under, each with name and url. |
 | `tasks[].url` | string |  |
 | `tasks[].name` | string |  |
-| `views` | integer |  |
-| `rating` | number |  |
-| `company` | string |  |
-| `country` | string |  |
-| `tagline` | string |  |
-| `version` | string |  |
-| `website` | string |  |
-| `features` | string[] |  |
-| `modalities` | string[] |  |
-| `company_url` | string |  |
-| `description` | string |  |
-| `date_created` | string |  |
-| `review_count` | integer |  |
-| `date_modified` | string |  |
-| `price_display` | string |  |
-| `pricing_model` | string |  |
+| `views` | integer | View counter shown on the tool page. |
+| `rating` | number | Average user rating. |
+| `company` | string | Company that publishes the tool. |
+| `country` | string | Country of the publisher. |
+| `tagline` | string | One-line pitch of the tool. |
+| `version` | string | Current version label of the tool. |
+| `website` | string | Official website of the tool, without tracking parameters. |
+| `features` | string[] | Feature tags, for example Agents or API. |
+| `modalities` | string[] | Input and output types, for example Image to Video. |
+| `company_url` | string | URL of the company page in the directory. |
+| `description` | string | Full overview text of the tool. |
+| `date_created` | string | Date the tool page was created, ISO 8601. |
+| `review_count` | integer | Number of ratings behind the average. |
+| `date_modified` | string | Date the tool page was last changed, ISO 8601. |
+| `price_display` | string | Paid price label as shown, for example $8/month. |
+| `pricing_model` | string | Pricing model, for example Freemium. |
 
 ## Code examples in other languages
 
@@ -392,7 +410,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — There's An AI For That plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — There's An AI For That plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=taaft-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -408,7 +426,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/taaft/search` **100**, `/v2/taaft/tool` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/taaft/search` **100**, `/v2/taaft/tool` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=taaft-scraper) for plans.
 
 ### What data does the There's An AI For That API return?
 
@@ -447,20 +465,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=taaft-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=taaft-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=taaft-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=taaft-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>There's An AI For That is a trademark of its respective owner. This repository is not affiliated with or endorsed by There's An AI For That. Examples are released under the MIT license.</sub>
